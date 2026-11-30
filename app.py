@@ -15,7 +15,7 @@ ITEMS = [
 
 def render_page() -> str:
     """渲染首页。页面上要显示"共 N 件"，N 是所有商品的数量之和。"""
-    total = len(ITEMS)
+    total = sum(item["qty"] for item in ITEMS)
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><title>购物车</title></head>
